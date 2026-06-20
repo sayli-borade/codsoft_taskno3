@@ -1,0 +1,173 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        -45deg,
+        #4f46e5,
+        #7c3aed,
+        #06b6d4,
+        #3b82f6
+    );
+
+    background-size:400% 400%;
+    animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.calculator{
+    width:380px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.title{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+.title h2{
+    margin-bottom:5px;
+}
+
+.title p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+#display{
+    width:100%;
+    height:70px;
+
+    border:none;
+    outline:none;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    font-size:30px;
+    text-align:right;
+
+    color:white;
+
+    background:rgba(255,255,255,0.15);
+}
+
+#display::placeholder{
+    color:white;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:60px;
+
+    border:none;
+
+    border-radius:15px;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:rgba(255,255,255,0.15);
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+.operator{
+    background:#6366f1;
+}
+
+.equal{
+    background:#10b981;
+    grid-column:span 2;
+}
+
+.history{
+    margin-top:25px;
+
+    background:rgba(255,255,255,0.08);
+
+    padding:15px;
+
+    border-radius:15px;
+
+    color:white;
+}
+
+.history h3{
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.history ul{
+    max-height:150px;
+    overflow-y:auto;
+}
+
+.history li{
+    list-style:none;
+    padding:6px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+@media(max-width:450px){
+
+    .calculator{
+        width:95%;
+    }
+
+    button{
+        height:55px;
+    }
+}
